@@ -6,6 +6,20 @@ class Program
     {
         Temperature tempObj = new Temperature();
         Console.WriteLine(tempObj);
+
+        bool beActive = true;
+        while (beActive)
+        {
+            Console.WriteLine(
+                "Välkommen! ..."
+                );
+            beActive = false;
+        }
+    }
+
+    public void HandleUserInput()
+    {
+        //
     }
 }
 

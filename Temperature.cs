@@ -2,14 +2,14 @@
 
 public class Temperature
 {
-    private int[] _mayTemperature { get; set; }
+    private int[] MayTemperature { get; set; }
     public readonly int Days = 31;
     private readonly int _minValue = 10;
     private readonly int _maxValue = 25;
 
     public Temperature()
     {
-        _mayTemperature = GenerateTemperatureData();
+        MayTemperature = GenerateTemperatureData();
     }
     
     private int[] GenerateTemperatureData()
@@ -26,8 +26,48 @@ public class Temperature
         return temp;
     }
 
+    public void FindHighestTemperature()
+    {
+        //
+    }
+
+    public void FindLowestTemperature()
+    {
+        //
+    }
+    
+    public void GetAverageTemperature()
+    {
+        //
+    }
+
+    public void GetMedianTemperature()
+    {
+        //
+    }
+
+    public void SortTemperature()
+    {
+        
+    }
+
+    public void FilterTemperature(int cutoff)
+    {
+        
+    }
+
+    public void FindNearestTemperature(int day)
+    {
+        
+    }
+
+    public void FindMostCommonTemperature()
+    {
+        
+    }
+
     public override string ToString()
     {
-        return String.Join(", ", _mayTemperature);
+        return String.Join(", ", MayTemperature);
     }
 }
