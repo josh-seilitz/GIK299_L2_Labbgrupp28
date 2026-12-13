@@ -85,7 +85,7 @@ Kommentarer i koden som förklarar vad som sker och motiverar era designval.
 
 Ingen LINQ. Ni får inte använda LINQ (System.Linq). Analyserna ska ni skriva själva med loopar och egna metoder. 
 Observera att LINQ-metoder som .Average(), .Max(), .Min(), .OrderBy() och .Where() föreslås automatiskt i nya C#-projekt
- – de får ändå inte användas. Andra klasser ur .NET:s bibliotek, till exempel Random, Math, DateTimeoch Array, får ni 
+ – de får ändå inte användas. Andra klasser ur .NET:s bibliotek, till exempel Random, Math, DateTime och Array, får ni 
  använda.
  
 En reflektionsfil (se rutan nedan) som en .txt- eller .md-fil i kodprojektet, i samma mapp som Program.cs.
