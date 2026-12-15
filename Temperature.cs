@@ -74,8 +74,13 @@ public class Temperature
     {
         //
     }
-
-    public void SortTemperature()
+    
+    public void SortTemperatureHighestFirst()
+    {
+        
+    }
+    
+    public void SortTemperatureLowestFirst()
     {
         
     }

@@ -13,20 +13,20 @@ class Program
             "Välkommen! Detta program är till för att analysera temperatur data från maj månad. Välj gärna några" +
             "av valen nedan:\n"
             );
+        Console.WriteLine(
+            "1. Skriv ut temperaturen.\n" +
+            "2. Skriv ut högsta temperaturen.\n" +
+            "3. Skriv ut lägsta temperaturen.\n" +
+            "4. Skriv ut mediantemperaturen.\n" +
+            "5. Skriv ut medeltemperaturen.\n" +
+            "6. Sortera högsta temperaturen först.\n" +
+            "7. Sortera lägsta temperaturen först.\n" +
+            "8. Visa alla dagar över en viss temperatur.\n" +
+            "9. Valfri dags temperatur.\n" +
+            "10. Skriv ut vanligaste number.\n"
+        );
         while (beActive)
         {
-            Console.WriteLine(
-                "1. Skriv ut temperaturen.\n" +
-                "2. Skriv ut högsta temperaturen.\n" +
-                "3. Skriv ut lägsta temperaturen.\n" +
-                "4. Skriv ut mediantemperaturen.\n" +
-                "5. Skriv ut medeltemperaturen.\n" +
-                "6. Sortera högsta temperaturen först.\n" +
-                "7. Sortera lägsta temperaturen först.\n" +
-                "8. Visa alla dagar över en viss temperatur.\n" +
-                "9. Valfri dags temperatur.\n" +
-                "10. Skriv ut vanligaste number.\n"
-                );
             string? userInput = Console.ReadLine();
             UserChoice userOption = Input.HandleUserInput(userInput);
             
@@ -48,10 +48,10 @@ class Program
                     tempObj.GetAverageTemperature();
                     break;
                 case UserChoice.SortHighestFirst: // 6
-                    tempObj.FindHighestTemperature();
+                    tempObj.SortTemperatureHighestFirst();
                     break;
                 case UserChoice.SortLowestFirst: // 7
-                    tempObj.FindLowestTemperature();
+                    tempObj.SortTemperatureLowestFirst();
                     break;
                 case UserChoice.FilterHighestFirst: // 8
                     Input.HandleFilterTemperature(tempObj);
