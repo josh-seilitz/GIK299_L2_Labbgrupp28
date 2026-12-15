@@ -15,7 +15,15 @@ class Program
         {
             Console.WriteLine(
                 "1. Skriv ut temperaturen.\n" +
-                "2. Skriv ut medeltemperaturen.\n"
+                "2. Skriv ut .\n" +
+                "3.\n" +
+                "4.\n" +
+                "5. Skriv ut medeltemperaturen.\n" +
+                "6.\n" +
+                "7.\n" +
+                "8.\n" +
+                "9.\n" +
+                "10.\n"
                 );
             string? userInput = Console.ReadLine();
             UserChoice userOption = HandleUserInput(userInput);
