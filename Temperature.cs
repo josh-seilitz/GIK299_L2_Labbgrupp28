@@ -3,9 +3,9 @@
 public class Temperature
 {
     private int[] MayTemperature { get; set; }
-    public readonly int Days = 31;
-    private readonly int _minValue = 10;
-    private readonly int _maxValue = 25;
+    private const int Days = 31;
+    private const int MinValue = 10;
+    private const int MaxValue = 25;
 
     public Temperature()
     {
@@ -18,7 +18,7 @@ public class Temperature
         Random rnd = new Random();
         for (int i = 0; i < Days; i++)
         {
-            temporaryTemperature.Add(rnd.Next(_minValue, _maxValue));
+            temporaryTemperature.Add(rnd.Next(MinValue, MaxValue));
         }
 
         int[] temp = temporaryTemperature.ToArray();
@@ -28,32 +28,32 @@ public class Temperature
 
     public void FindHighestTemperature()
     {
-        int Htemp = MayTemperature[0];
-        int Hdag = 1;
+        int highTemp = MayTemperature[0];
+        int highDag = 1;
 
         for (int i = 0; i < Days ; i++)
         {
-            if (MayTemperature[i] > Htemp)
+            if (MayTemperature[i] > highTemp)
             {
-                Htemp = MayTemperature[i];
-                Hdag = i;
+                highTemp = MayTemperature[i];
+                highDag = i;
             }
         }
-        Console.WriteLine("Högsta tempraturen som mäts är: " + Htemp + "C");
-        Console.WriteLine("På dag" + Hdag);
+        Console.WriteLine("Högsta tempraturen som mäts är: " + highTemp + "C");
+        Console.WriteLine("På dag" + highDag);
     }
 
     public void FindLowestTemperature()
     {
-        int Ltemp = MayTemperature[0];
-        int Ldag = 1;
+        int lowTemp = MayTemperature[0];
+        int lowDag = 1;
 
         for (int i = 0; i < Days ; i++)
         {
-            if (MayTemperature[i] < Ltemp)
+            if (MayTemperature[i] < lowTemp)
             {
-                Ltemp = MayTemperature[i];
-                Ldag = i;
+                lowTemp = MayTemperature[i];
+                lowDag = i;
             }
         }
     }

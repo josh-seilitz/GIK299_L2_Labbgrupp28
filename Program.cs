@@ -56,10 +56,13 @@ class Program
                 case UserChoice.FilterHighestFirst: // 8
                     Input.HandleFilterTemperature(tempObj);
                     break;
-                case UserChoice.ShowDayTemperature:
+                case UserChoice.ShowDayTemperature: // 9
                     Input.HandleDayTemperature();
                     break;
-                case UserChoice.ExitProgram: // 10
+                case UserChoice.MostCommon: // 10
+                    tempObj.FindMostCommonTemperature();
+                    break;
+                case UserChoice.ExitProgram: // 11
                     beActive = false;
                     break;
                 default:
