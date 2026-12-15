@@ -29,7 +29,7 @@ public class Temperature
     public void FindHighestTemperature()
     {
         int Htemp = MayTemperature[0];
-        int Hdag = 0;
+        int Hdag = 1;
 
         for (int i = 0; i < Days ; i++)
         {
@@ -39,12 +39,14 @@ public class Temperature
                 Hdag = i;
             }
         }
+        Console.WriteLine("Högsta tempraturen som mäts är: " + Htemp + "C");
+        Console.WriteLine("På dag" + Hdag);
     }
 
     public void FindLowestTemperature()
     {
         int Ltemp = MayTemperature[0];
-        int Ldag = 0;
+        int Ldag = 1;
 
         for (int i = 0; i < Days ; i++)
         {
