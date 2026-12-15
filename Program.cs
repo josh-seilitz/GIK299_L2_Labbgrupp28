@@ -22,9 +22,6 @@ class Program
             
             switch (userOption)
             {
-                case UserChoice.InvalidChoice:
-                    Console.WriteLine("Try again.");
-                    break;
                 case UserChoice.PrintTemperature:
                     Console.WriteLine(tempObj);
                     break;
@@ -44,6 +41,7 @@ class Program
     private static UserChoice HandleUserInput(string? input)
     {
         UserChoice.TryParse(input, out UserChoice hi);
+        hi -= 1; // for some reason +1 made it work in reverse??
         return hi;
     }
 }

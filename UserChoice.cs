@@ -2,7 +2,6 @@
 
 public enum UserChoice
 {
-    InvalidChoice,
     PrintTemperature,
     Highest,
     Lowest,
