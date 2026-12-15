@@ -111,7 +111,29 @@ public class Temperature
 
     public void FindMostCommonTemperature()
     {
-        
+        int mostCommon = MayTemperature[0];
+        int mostAnt = 0;
+
+        for (int i = 0; i < MayTemperature.Length; i++)
+        {
+            int antal = 0;
+
+            for (int j = 0; j < MayTemperature.Length; j++)
+            {
+                if (MayTemperature[j] == MayTemperature[i])
+                {
+                    antal++;
+                }
+            }
+
+            if (antal > mostAnt)
+            {
+                mostAnt = antal;
+                mostCommon = MayTemperature[i];
+            }
+        }
+        Console.WriteLine("Detta är den vanligaste tempraturen: " + mostCommon + "C");
+        Console.WriteLine("Den framkommer " + mostAnt + " gånger");
     }
 
     public override string ToString()
