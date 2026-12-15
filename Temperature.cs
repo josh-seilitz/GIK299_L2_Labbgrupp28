@@ -28,34 +28,62 @@ public class Temperature
 
     public void FindHighestTemperature()
     {
+<<<<<<< Updated upstream
         int highTemp = MayTemperature[0];
         int highDag = 1;
+=======
+        int Htemp = MayTemperature[0];
+        int Hdag = 0;
+>>>>>>> Stashed changes
 
         for (int i = 0; i < Days ; i++)
         {
             if (MayTemperature[i] > highTemp)
             {
+<<<<<<< Updated upstream
                 highTemp = MayTemperature[i];
                 highDag = i;
             }
         }
         Console.WriteLine("Högsta tempraturen som mäts är: " + highTemp + "C");
         Console.WriteLine("På dag" + highDag);
+=======
+                Htemp = MayTemperature[i];
+                Hdag = i;
+                Hdag++;
+            }
+        }
+        Console.WriteLine("Högsta tempraturen som mäts är: " + Htemp + "C");
+        Console.WriteLine("På dag " + Hdag);
+>>>>>>> Stashed changes
     }
 
     public void FindLowestTemperature()
     {
+<<<<<<< Updated upstream
         int lowTemp = MayTemperature[0];
         int lowDag = 1;
+=======
+        int Ltemp = MayTemperature[0];
+        int Ldag = 0;
+>>>>>>> Stashed changes
 
         for (int i = 0; i < Days ; i++)
         {
             if (MayTemperature[i] < lowTemp)
             {
+<<<<<<< Updated upstream
                 lowTemp = MayTemperature[i];
                 lowDag = i;
+=======
+                Ltemp = MayTemperature[i];
+                Ldag = i;
+                Ldag++;
+>>>>>>> Stashed changes
             }
         }
+        Console.WriteLine("Lägsta tempraturen som mäts är: " + Ltemp + "C");
+        Console.WriteLine("På dag " + Ldag);
     }
     
     public void GetAverageTemperature()
@@ -82,7 +110,12 @@ public class Temperature
     
     public void SortTemperatureLowestFirst()
     {
-        
+        MayTemperature.Sort();
+
+        foreach (int temp in MayTemperature)
+        {
+            Console.WriteLine(temp);
+        }
     }
     
     /// <summary>
