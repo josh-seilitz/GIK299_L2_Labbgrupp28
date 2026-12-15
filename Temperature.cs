@@ -86,9 +86,11 @@ public class Temperature
     
     public void SortTemperatureLowestFirst()
     {
-        MayTemperature.Sort();
-
-        foreach (int temp in MayTemperature)
+        int[] mayTemp = new int[MayTemperature.Length];
+        Array.Copy(MayTemperature, mayTemp, MayTemperature.Length);
+        
+        mayTemp.Sort();
+        foreach (int temp in mayTemp)
         {
             Console.WriteLine(temp);
         }
