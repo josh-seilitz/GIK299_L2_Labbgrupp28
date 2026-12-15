@@ -1,6 +1,8 @@
-namespace GIK299_L2_Labbgrupp28;
+using GIK299_L2_Labbgrupp28.UserInput;
 
-public class Input
+namespace GIK299_L2_Labbgrupp28.UserInput;
+
+public static class Input
 {
     public static void HandleFilterTemperature(Temperature tempObj)
     {

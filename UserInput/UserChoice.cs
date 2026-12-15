@@ -1,4 +1,4 @@
-﻿namespace GIK299_L2_Labbgrupp28;
+﻿namespace GIK299_L2_Labbgrupp28.UserInput;
 
 public enum UserChoice
 {

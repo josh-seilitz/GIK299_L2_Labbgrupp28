@@ -1,4 +1,6 @@
-﻿namespace GIK299_L2_Labbgrupp28;
+﻿using GIK299_L2_Labbgrupp28.UserInput;
+
+namespace GIK299_L2_Labbgrupp28;
 
 class Program
 {
