@@ -28,12 +28,32 @@ public class Temperature
 
     public void FindHighestTemperature()
     {
-        
+        int Htemp = MayTemperature[0];
+        int Hdag = 0;
+
+        for (int i = 0; i < Days ; i++)
+        {
+            if (MayTemperature[i] > Htemp)
+            {
+                Htemp = MayTemperature[i];
+                Hdag = i;
+            }
+        }
     }
 
     public void FindLowestTemperature()
     {
-        //
+        int Ltemp = MayTemperature[0];
+        int Ldag = 0;
+
+        for (int i = 0; i < Days ; i++)
+        {
+            if (MayTemperature[i] < Ltemp)
+            {
+                Ltemp = MayTemperature[i];
+                Ldag = i;
+            }
+        }
     }
     
     public void GetAverageTemperature()
