@@ -68,6 +68,13 @@ public class Temperature
 
     public override string ToString()
     {
-        return String.Join(", ", MayTemperature);
+        string message = "";
+        int i = 1;
+        foreach (int dayTemp in MayTemperature)
+        {
+            message += $"Day {i}: {dayTemp}°C\n";
+            i++;
+        }
+        return message;
     }
 }
