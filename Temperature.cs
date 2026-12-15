@@ -28,6 +28,7 @@ public class Temperature
 
     public void FindHighestTemperature()
     {
+        // samma kod som Find Lowest Temp men andra variabler.
         int highTemp = MayTemperature[0];
         int highDag = 1;
 
@@ -49,8 +50,12 @@ public class Temperature
         int lowTemp = MayTemperature[0];
         int lowDag = 1;
         
+        // for loop som itererar för varje värde i arrayen Days (31 ggr) 
+        // i = variabel för räkning. i < Days = fortsätter till i = 31. i++ = plus 1 för varje varv
         for (int i = 0; i < Days ; i++)
         {
+            // if sats som sparar det lägsta värdet i variabeln lowTemp samt dagen den uppmäts.
+            // Om tempraturen för varvet är högre än lowTemp hoppar programmet if satsen och fortsätter
             if (MayTemperature[i] < lowTemp)
             {
                 lowTemp = MayTemperature[i];
@@ -76,7 +81,14 @@ public class Temperature
 
     public void GetMedianTemperature()
     {
-        //
+        int[] mayTemp2 = new int[MayTemperature.Length];
+        Array.Copy(MayTemperature, mayTemp2, MayTemperature.Length);
+        mayTemp2.Sort();
+
+        int medianTemp = mayTemp2.Length / 2;
+        int median =  mayTemp2[medianTemp];
+        
+        Console.WriteLine("Mediantempraturen i Maj är: " + median + "C");
     }
     
     public void SortTemperatureHighestFirst()
@@ -113,11 +125,16 @@ public class Temperature
     {
         int mostCommon = MayTemperature[0];
         int mostAnt = 0;
-
+        
+        // Detta är en for loop som itererar alla värden i vår array.
+        // i är då den första dagens tempratur och fortsätter genom hela arrayen.
         for (int i = 0; i < MayTemperature.Length; i++)
         {
             int antal = 0;
 
+            // Här utförs uträkningen genom att jämföra i med resten av arrayens värden, j.
+            // Om samma värde upptäcks sparas det genom variabeln antal och 1 läggs till.
+            // Detta kallas för en nested loop
             for (int j = 0; j < MayTemperature.Length; j++)
             {
                 if (MayTemperature[j] == MayTemperature[i])
@@ -125,7 +142,9 @@ public class Temperature
                     antal++;
                 }
             }
-
+            
+            // Detta jämför resultatet från loopen och uppdaterar mostAnt och mostCommon om det är högre antal än förgående.
+            // Denna ändras bara om loopen får ett högre antal annars hoppar den över och fortsätter.
             if (antal > mostAnt)
             {
                 mostAnt = antal;
