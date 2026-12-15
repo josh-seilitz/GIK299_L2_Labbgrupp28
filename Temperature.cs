@@ -79,7 +79,10 @@ public class Temperature
     {
         
     }
-
+    
+    /// <summary>
+    /// Use an INT value to filter away all data below the cutof value
+    /// </summary>
     public void FilterTemperature(int cutoff)
     {
         

@@ -15,28 +15,49 @@ class Program
         {
             Console.WriteLine(
                 "1. Skriv ut temperaturen.\n" +
-                "2. Skriv ut .\n" +
-                "3.\n" +
-                "4.\n" +
+                "2. Skriv ut högsta temperaturen.\n" +
+                "3. Skriv ut lägsta temperaturen.\n" +
+                "4. Skriv ut mediantemperaturen.\n" +
                 "5. Skriv ut medeltemperaturen.\n" +
-                "6.\n" +
-                "7.\n" +
-                "8.\n" +
-                "9.\n" +
-                "10.\n"
+                "6. Sortera högsta temperaturen först.\n" +
+                "7. Sortera lägsta temperaturen först.\n" +
+                "8. Visa alla dagar över en viss temperatur.\n" +
+                "9. Valfri dags temperatur.\n" +
+                "10. Skriv ut vanligaste number.\n"
                 );
             string? userInput = Console.ReadLine();
-            UserChoice userOption = HandleUserInput(userInput);
+            UserChoice userOption = Input.HandleUserInput(userInput);
             
             switch (userOption)
             {
-                case UserChoice.PrintTemperature:
+                case UserChoice.PrintTemperature: // 1
                     Console.WriteLine(tempObj);
                     break;
-                case UserChoice.Average:
+                case UserChoice.Highest: // 2
+                    tempObj.FindHighestTemperature();
+                    break;
+                case UserChoice.Lowest: // 3
+                    tempObj.FindLowestTemperature();
+                    break;
+                case UserChoice.Median: // 4
+                    tempObj.GetMedianTemperature();
+                    break;
+                case UserChoice.Average: // 5
                     tempObj.GetAverageTemperature();
                     break;
-                case UserChoice.ExitProgram:
+                case UserChoice.SortHighestFirst: // 6
+                    tempObj.FindHighestTemperature();
+                    break;
+                case UserChoice.SortLowestFirst: // 7
+                    tempObj.FindLowestTemperature();
+                    break;
+                case UserChoice.FilterHighestFirst: // 8
+                    Input.HandleFilterTemperature(tempObj);
+                    break;
+                case UserChoice.ShowDayTemperature:
+                    Input.HandleDayTemperature();
+                    break;
+                case UserChoice.ExitProgram: // 10
                     beActive = false;
                     break;
                 default:
@@ -44,13 +65,7 @@ class Program
                     continue;
             }
         }
-    }
-
-    private static UserChoice HandleUserInput(string? input)
-    {
-        UserChoice.TryParse(input, out UserChoice hi);
-        hi -= 1; // for some reason +1 made it work in reverse??
-        return hi;
+        Console.WriteLine("Thank you for using this program!");
     }
 }
 
