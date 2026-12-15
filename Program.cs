@@ -5,21 +5,46 @@ class Program
     static void Main(string[] args)
     {
         Temperature tempObj = new Temperature();
-        Console.WriteLine(tempObj);
 
         bool beActive = true;
+        Console.WriteLine(
+            "Välkommen! Detta program är till för att analysera temperatur data från maj månad. Välj gärna några" +
+            "av valen nedan:\n"
+            );
         while (beActive)
         {
             Console.WriteLine(
-                "Välkommen! ..."
+                "1. Skriv ut temperaturen.\n" +
+                "2. Skriv ut medeltemperaturen.\n"
                 );
-            beActive = false;
+            string? userInput = Console.ReadLine();
+            UserChoice userOption = HandleUserInput(userInput);
+            
+            switch (userOption)
+            {
+                case UserChoice.InvalidChoice:
+                    Console.WriteLine("Try again.");
+                    break;
+                case UserChoice.PrintTemperature:
+                    Console.WriteLine(tempObj);
+                    break;
+                case UserChoice.Average:
+                    tempObj.GetAverageTemperature();
+                    break;
+                case UserChoice.ExitProgram:
+                    beActive = false;
+                    break;
+                default:
+                    Console.WriteLine("Not a valid value!");
+                    continue;
+            }
         }
     }
 
-    public void HandleUserInput()
+    private static UserChoice HandleUserInput(string? input)
     {
-        //
+        UserChoice.TryParse(input, out UserChoice hi);
+        return hi;
     }
 }
 
