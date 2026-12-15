@@ -28,7 +28,7 @@ public class Temperature
 
     public void FindHighestTemperature()
     {
-        //
+        
     }
 
     public void FindLowestTemperature()
@@ -38,7 +38,14 @@ public class Temperature
     
     public void GetAverageTemperature()
     {
-        //
+        double allDays = 0; 
+        foreach (int day in MayTemperature)
+        {
+            allDays += day;
+        }
+
+        double averageTemperature = allDays / Days;
+        Console.WriteLine($"The average temperature for this month is {averageTemperature.ToString("F2")}°C");
     }
 
     public void GetMedianTemperature()
