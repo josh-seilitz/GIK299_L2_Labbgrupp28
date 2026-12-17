@@ -43,8 +43,16 @@ public class Temperature
                 highDag++;
             }
         }
-        Console.WriteLine("Högsta tempraturen som mäts är: " + highTemp + "C");
-        Console.WriteLine("På dag" + highDag);
+        
+        Console.WriteLine($"Högsta temperuren funnen är {highTemp}°C. Detta förekommer på följande dagar:");
+
+        for (int i = 0; i < Days ; i++)
+        {
+            if (MayTemperature[i] == highTemp)
+            {
+                Console.WriteLine($"Dag {i+1}");
+            }
+        }
     }
 
     public void FindLowestTemperature()
@@ -65,9 +73,16 @@ public class Temperature
                 lowDag++;
             }
         }
-        Console.WriteLine("Lägsta tempraturen som mäts är: " + lowTemp + "C");
-        Console.WriteLine("På dag " + lowDag);
-    }
+        
+        Console.WriteLine($"Lägsta temperuren funnen är {lowTemp}°C. Detta förekommer på följande dagar:");
+
+        for (int i = 0; i < Days ; i++)
+        {
+            if (MayTemperature[i] == lowTemp)
+            {
+                Console.WriteLine($"Dag {i+1}");
+            }
+        }    }
     
     public void GetAverageTemperature()
     {
@@ -100,9 +115,10 @@ public class Temperature
         mayTemp.Sort(); // sorterar minst först
         mayTemp.Sort((a, b) => b.CompareTo(a)); // jämför numrerna för att sortera listan i motsat ordning
         
+        Console.WriteLine("Högsta temperturen först:");
         foreach (int temp in mayTemp)
         {
-            Console.WriteLine(temp);
+            Console.WriteLine(temp + "°C");
         }
     }
     
@@ -111,9 +127,10 @@ public class Temperature
         int[] mayTemp = CreateArrayCopy();
         mayTemp.Sort(); // sorterar minst först
         
+        Console.WriteLine("Lägsta temperturen först:");
         foreach (int temp in mayTemp)
         {
-            Console.WriteLine(temp);
+            Console.WriteLine(temp + "°C");
         }
     }
     
