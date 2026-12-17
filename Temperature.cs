@@ -122,17 +122,19 @@ public class Temperature
     /// </summary>
     public void FilterTemperature()
     {
-        bool beActive = true;
-        while (beActive)
+        while (true)
         {
             Console.WriteLine("Skriv tröskeltemperaturen: ");
             int cutoff = HandleUserInput();
+            // if sats som hindrar användaren att skriva ett tröskelvärde över högsta möjliga tempratur.
+            // Om detta sker skrivs ett felmeddelande och användaren får försöka igen.
             if (cutoff > MaxValue)
             {
                 Console.WriteLine("Försök igen.");
                 continue;
             }
-
+            // en for loop som varvar igenom alla tempraturer och initierar if satsen nedan om den är större eller lika med "cutoff"
+            // Om den är större eller lika med "cutoff" så skrivs dag och tempratur ut i konsolen
             for (int i = 0; i < MayTemperature.Length; i++)
             {
                 if (MayTemperature[i] >= cutoff)
