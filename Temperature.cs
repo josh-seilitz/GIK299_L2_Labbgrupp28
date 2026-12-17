@@ -32,15 +32,12 @@ public class Temperature
     {
         // samma kod som Find Lowest Temp men andra variabler.
         int highTemp = MayTemperature[0];
-        int highDag = 1;
 
         for (int i = 0; i < Days ; i++)
         {
             if (MayTemperature[i] > highTemp)
             {
                 highTemp = MayTemperature[i];
-                highDag = i;
-                highDag++;
             }
         }
         
@@ -58,7 +55,6 @@ public class Temperature
     public void FindLowestTemperature()
     {
         int lowTemp = MayTemperature[0];
-        int lowDag = 1;
         
         // for loop som itererar för varje värde i arrayen Days (31 ggr) 
         // i = variabel för räkning. i < Days = fortsätter till i = 31. i++ = plus 1 för varje varv
@@ -69,12 +65,18 @@ public class Temperature
             if (MayTemperature[i] < lowTemp)
             {
                 lowTemp = MayTemperature[i];
-                lowDag = i;
-                lowDag++;
             }
         }
-        Console.WriteLine("Lägsta tempraturen som mäts är: " + lowTemp + "C");
-        Console.WriteLine("På dag " + lowDag);
+        
+        Console.WriteLine($"Högsta temperuren funnen är {lowTemp}°C. Detta förekommer på följande dagar:");
+
+        for (int i = 0; i < Days ; i++)
+        {
+            if (MayTemperature[i] == lowTemp)
+            {
+                Console.WriteLine($"Dag {i+1}");
+            }
+        }
     }
     
     public void GetAverageTemperature()
@@ -221,7 +223,7 @@ public class Temperature
             }
         }
         Console.WriteLine("Detta är den vanligaste tempraturen: " + mostCommon + "°C");
-        Console.WriteLine("Den framkommer " + mostAnt + " gånger");
+        Console.WriteLine("Den framkommer " + mostAnt + " gång(er)");
     }
 
     private int[] CreateArrayCopy() // Creats an array copy for methods who need to directily manipulate the main array.
