@@ -81,27 +81,32 @@ public class Temperature
 
     public void GetMedianTemperature()
     {
-        int[] mayTemp2 = new int[MayTemperature.Length];
-        Array.Copy(MayTemperature, mayTemp2, MayTemperature.Length);
-        mayTemp2.Sort();
+        int[] mayTemp = CreateArrayCopy();
+        mayTemp.Sort();
 
-        int medianTemp = mayTemp2.Length / 2;
-        int median =  mayTemp2[medianTemp];
+        int medianTemp = mayTemp.Length / 2;
+        int median =  mayTemp[medianTemp];
         
         Console.WriteLine("Mediantempraturen i Maj är: " + median + "C");
     }
     
     public void SortTemperatureHighestFirst()
     {
+        int[] mayTemp = CreateArrayCopy();
+        mayTemp.Sort(); // sorterar minst först
+        mayTemp.Sort((a, b) => b.CompareTo(a)); // jämför numrerna för att sortera listan i motsat ordning
         
+        foreach (int temp in mayTemp)
+        {
+            Console.WriteLine(temp);
+        }
     }
     
     public void SortTemperatureLowestFirst()
     {
-        int[] mayTemp = new int[MayTemperature.Length];
-        Array.Copy(MayTemperature, mayTemp, MayTemperature.Length);
+        int[] mayTemp = CreateArrayCopy();
+        mayTemp.Sort(); // sorterar minst först
         
-        mayTemp.Sort();
         foreach (int temp in mayTemp)
         {
             Console.WriteLine(temp);
@@ -153,6 +158,13 @@ public class Temperature
         }
         Console.WriteLine("Detta är den vanligaste tempraturen: " + mostCommon + "C");
         Console.WriteLine("Den framkommer " + mostAnt + " gånger");
+    }
+
+    private int[] CreateArrayCopy()
+    {
+        int[] mayTemp = new int[MayTemperature.Length];
+        Array.Copy(MayTemperature, mayTemp, MayTemperature.Length);
+        return mayTemp;
     }
 
     public override string ToString()
