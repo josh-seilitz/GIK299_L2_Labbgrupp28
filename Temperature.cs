@@ -1,4 +1,6 @@
-﻿namespace GIK299_L2_Labbgrupp28;
+﻿using System.ComponentModel;
+
+namespace GIK299_L2_Labbgrupp28;
 
 public class Temperature
 {
@@ -118,7 +120,29 @@ public class Temperature
     /// </summary>
     public void FilterTemperature(int cutoff)
     {
+        List<int> cutTemp = new List<int>();
+        List<int> cutDay = new List<int>();
         
+        while (true)
+        {
+            Console.WriteLine("Skriv tempraturen som ska användas för en cutoff: ");
+            
+            if (cutoff > MaxValue)
+            {
+                Console.WriteLine("Try again!");
+                continue;
+            }
+
+            for (int i = 0; i < MayTemperature.Length; i++)
+            {
+                if (MayTemperature[i] >= cutoff)
+                {
+                    cutDay.Add(i++);
+                    cutTemp.Add(MayTemperature[i]);
+                }
+            }
+            break;
+        }
     }
 
     public void FindNearestTemperature(int day)
