@@ -107,8 +107,8 @@ public class Temperature
     public void SortTemperatureHighestFirst()
     {
         int[] mayTemp = CreateArrayCopy();
-        mayTemp.Sort(); // sorterar minst först
-        mayTemp.Sort((a, b) => b.CompareTo(a)); // jämför numrerna för att sortera listan i motsat ordning
+        mayTemp.Sort(); 
+        mayTemp.Sort((a, b) => b.CompareTo(a)); 
         
         foreach (int temp in mayTemp)
         {
@@ -118,9 +118,12 @@ public class Temperature
     
     public void SortTemperatureLowestFirst()
     {
+        // Skapar en kopia av vår array och sorterar den lägst till högst
+        // Kopia behövs för att inte permanent sortera arrayen för resten av körandet
         int[] mayTemp = CreateArrayCopy();
-        mayTemp.Sort(); // sorterar minst först
+        mayTemp.Sort(); 
         
+        // Skriver ut varje värde i mayTemp i konsolen i ordningen som bestämdes ovan
         foreach (int temp in mayTemp)
         {
             Console.WriteLine(temp);
