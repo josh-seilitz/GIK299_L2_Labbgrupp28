@@ -12,5 +12,6 @@ public enum UserChoice
     FilterHighestFirst, // requires providing an additional value of what that limit would be
     ShowDayTemperature, // i.e. give the code a day, and you'll get data for the surrounding days when applicable
     MostCommon,
+    ViewListAgain,
     ExitProgram
 }

@@ -78,7 +78,7 @@ public class Temperature
         }
 
         double averageTemperature = allDays / Days;
-        Console.WriteLine($"The average temperature for this month is {averageTemperature.ToString("F2")}°C");
+        Console.WriteLine($"Medeltempraturen för maj månad är {averageTemperature.ToString("F2")}°C");
     }
 
     public void GetMedianTemperature()
@@ -89,7 +89,7 @@ public class Temperature
         int medianTemp = mayTemp.Length / 2;
         int median =  mayTemp[medianTemp];
         
-        Console.WriteLine("Mediantempraturen i Maj är: " + median + "C");
+        Console.WriteLine("Mediantempraturen i maj är: " + median + "°C");
     }
     
     public void SortTemperatureHighestFirst()
@@ -145,9 +145,44 @@ public class Temperature
         }
     }
 
-    public void FindNearestTemperature(int day)
+    public void FindNearestTemperature()
     {
-        
+        string message = "";
+        bool beActive = true;
+        while (beActive)
+        {
+            bool isValid = int.TryParse(Console.ReadLine(), out int day);
+            if (!isValid)
+            {
+                Console.WriteLine("Detta värde är ej accepterat, försök igen.");
+                continue;
+            }
+            try
+            {
+                if (day == 1)
+                {
+                    message += $"Dag {day}: {MayTemperature[day - 1]}°C\n" +
+                               $"Dag {day + 1}: {MayTemperature[day]}°C";
+                }
+                else if (day == MayTemperature.Length)
+                {
+                    message += $"Dag {day - 1}: {MayTemperature[day - 2]}°C\n" +
+                               $"Dag {day}: {MayTemperature[day - 1]}°C";
+                }
+                else
+                {
+                    message += $"Dag {day - 1}: {MayTemperature[day - 2]}°C\n" +
+                               $"Dag {day}: {MayTemperature[day - 1]}°C\n" +
+                               $"Dag {day + 1}: {MayTemperature[day]}°C";
+                }
+                Console.WriteLine(message);
+                beActive = false;
+            }
+            catch (IndexOutOfRangeException)
+            {
+                Console.WriteLine($"Dag {day} finns tyvärr ej i listan. Försök igen.");
+            }
+        }
     }
 
     public void FindMostCommonTemperature()
@@ -180,11 +215,11 @@ public class Temperature
                 mostCommon = MayTemperature[i];
             }
         }
-        Console.WriteLine("Detta är den vanligaste tempraturen: " + mostCommon + "C");
+        Console.WriteLine("Detta är den vanligaste tempraturen: " + mostCommon + "°C");
         Console.WriteLine("Den framkommer " + mostAnt + " gånger");
     }
 
-    private int[] CreateArrayCopy()
+    private int[] CreateArrayCopy() // Creats an array copy for methods who need to directily manipulate the main array.
     {
         int[] mayTemp = new int[MayTemperature.Length];
         Array.Copy(MayTemperature, mayTemp, MayTemperature.Length);

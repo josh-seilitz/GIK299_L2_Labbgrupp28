@@ -6,22 +6,9 @@ public static class Input
 {
     public static void HandleFilterTemperature(Temperature tempObj)
     {
-        while (true)
-        {
-            bool isValid = int.TryParse(Console.ReadLine(), out int cutoffValue);
-            if (!isValid)
-            {
-                Console.WriteLine("Try again!");
-                continue;
-            }
-            tempObj.FilterTemperature(cutoffValue);
-
-        }
-    }
-
-    public static void HandleDayTemperature()
-    {
-        
+        Console.WriteLine("Vad för tröskel vill du använda?");
+        int cutoffValue = ValidateUserInput();
+        tempObj.FilterTemperature(cutoffValue);
     }
 
     public static UserChoice HandleUserInput(string? input)
@@ -29,5 +16,20 @@ public static class Input
         UserChoice.TryParse(input, out UserChoice chosenEnumValue);
         chosenEnumValue -= 1; // for some reason +1 made it work in reverse??
         return chosenEnumValue;
+    }
+
+    public static int ValidateUserInput()
+    {
+        while (true)
+        {
+            bool isValid = int.TryParse(Console.ReadLine(), out int validatedValue);
+            if (!isValid)
+            {
+                Console.WriteLine("Försök igen!");
+                continue;
+            }
+
+            return validatedValue;
+        }
     }
 }

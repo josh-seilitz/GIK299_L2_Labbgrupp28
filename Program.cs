@@ -13,7 +13,7 @@ class Program
             "Välkommen! Detta program är till för att analysera temperatur data från maj månad. Välj gärna några" +
             "av valen nedan:\n"
             );
-        Console.WriteLine(
+        string guideList = 
             "1. Skriv ut temperaturen.\n" +
             "2. Skriv ut högsta temperaturen.\n" +
             "3. Skriv ut lägsta temperaturen.\n" +
@@ -23,8 +23,10 @@ class Program
             "7. Sortera lägsta temperaturen först.\n" +
             "8. Visa alla dagar över en viss temperatur.\n" +
             "9. Valfri dags temperatur.\n" +
-            "10. Skriv ut vanligaste number.\n"
-        );
+            "10. Skriv ut vanligaste number.\n" +
+            "11. Se denna lista igen.\n" +
+            "12. Avsluta programmet.";
+        Console.WriteLine(guideList);
         while (beActive)
         {
             string? userInput = Console.ReadLine();
@@ -57,20 +59,23 @@ class Program
                     Input.HandleFilterTemperature(tempObj);
                     break;
                 case UserChoice.ShowDayTemperature: // 9
-                    Input.HandleDayTemperature();
+                    tempObj.FindNearestTemperature();
                     break;
                 case UserChoice.MostCommon: // 10
                     tempObj.FindMostCommonTemperature();
                     break;
-                case UserChoice.ExitProgram: // 11
+                case UserChoice.ViewListAgain: // 11
+                    Console.WriteLine(guideList);
+                    break;
+                case UserChoice.ExitProgram: // 12
                     beActive = false;
                     break;
                 default:
-                    Console.WriteLine("Not a valid value!");
+                    Console.WriteLine("Nummer inte tillåtet!");
                     continue;
             }
         }
-        Console.WriteLine("Thank you for using this program!");
+        Console.WriteLine("Tack för att du använt detta program.");
     }
 }
 
