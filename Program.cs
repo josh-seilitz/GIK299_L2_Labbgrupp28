@@ -56,7 +56,7 @@ class Program
                     tempObj.SortTemperatureLowestFirst();
                     break;
                 case UserChoice.FilterHighestFirst: // 8
-                    Input.HandleFilterTemperature(tempObj);
+                    tempObj.FilterTemperature();
                     break;
                 case UserChoice.ShowDayTemperature: // 9
                     tempObj.FindNearestTemperature();

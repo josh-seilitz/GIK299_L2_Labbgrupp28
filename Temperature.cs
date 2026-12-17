@@ -118,13 +118,16 @@ public class Temperature
     /// <summary>
     /// Use an INT value to filter away all data below the cutof value
     /// </summary>
-    public void FilterTemperature(int cutoff)
+    public void FilterTemperature()
     {
-        while (true)
+        bool beActive = true;
+        while (beActive)
         {
+            Console.WriteLine("Skriv tröskeltemperaturen: ");
+            int cutoff = HandleUserInput();
             if (cutoff > MaxValue)
             {
-                Console.WriteLine("Try again!");
+                Console.WriteLine("Försök igen.");
                 continue;
             }
 
@@ -132,7 +135,7 @@ public class Temperature
             {
                 if (MayTemperature[i] >= cutoff)
                 {
-                    Console.WriteLine("Dag " + i + " " + MayTemperature[i] + "C");
+                    Console.WriteLine("Dag " + (i + 1) + ": " + MayTemperature[i] + "°C");
                 }
             }
             break;
@@ -145,12 +148,8 @@ public class Temperature
         bool beActive = true;
         while (beActive)
         {
-            bool isValid = int.TryParse(Console.ReadLine(), out int day);
-            if (!isValid)
-            {
-                Console.WriteLine("Detta värde är ej accepterat, försök igen.");
-                continue;
-            }
+            Console.WriteLine("Skriv vilken dag du vill undersöka");
+            int day = HandleUserInput();
             try
             {
                 if (day == 1)
@@ -218,6 +217,23 @@ public class Temperature
         int[] mayTemp = new int[MayTemperature.Length];
         Array.Copy(MayTemperature, mayTemp, MayTemperature.Length);
         return mayTemp;
+    }
+
+    private int HandleUserInput()
+    {
+        int value = 0;
+        bool run = true;
+        while (run)
+        {
+            bool isValid = int.TryParse(Console.ReadLine(), out value);
+            if (!isValid)
+            {
+                Console.WriteLine("Detta värde är ej accepterat, försök igen.");
+                continue;
+            }
+            run = false;
+        }
+        return value;
     }
 
     public override string ToString()
