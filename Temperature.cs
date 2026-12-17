@@ -106,8 +106,9 @@ public class Temperature
     
     public void SortTemperatureHighestFirst()
     {
+        // Samma kod som SortTemperatureLowestFirst
         int[] mayTemp = CreateArrayCopy();
-        mayTemp.Sort(); 
+        // Denna kod jämför alla värden med varandra och rangordnar dessa från högst till lägst
         mayTemp.Sort((a, b) => b.CompareTo(a)); 
         
         foreach (int temp in mayTemp)
