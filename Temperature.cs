@@ -120,13 +120,8 @@ public class Temperature
     /// </summary>
     public void FilterTemperature(int cutoff)
     {
-        List<int> cutTemp = new List<int>();
-        List<int> cutDay = new List<int>();
-        
         while (true)
         {
-            Console.WriteLine("Skriv tempraturen som ska användas för en cutoff: ");
-            
             if (cutoff > MaxValue)
             {
                 Console.WriteLine("Try again!");
@@ -137,8 +132,7 @@ public class Temperature
             {
                 if (MayTemperature[i] >= cutoff)
                 {
-                    cutDay.Add(i++);
-                    cutTemp.Add(MayTemperature[i]);
+                    Console.WriteLine("Dag " + i + " " + MayTemperature[i] + "C");
                 }
             }
             break;
