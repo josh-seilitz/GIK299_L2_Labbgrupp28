@@ -85,7 +85,9 @@ public class Temperature
     {
         int[] mayTemp = CreateArrayCopy();
         mayTemp.Sort();
-
+        
+        //Delar mayTemp med två och ger värdet till medianTemp
+        //Efter detta så hittas medianen genom att ta värdet i medianTemp och matcha det i mayTemp
         int medianTemp = mayTemp.Length / 2;
         int median =  mayTemp[medianTemp];
         
