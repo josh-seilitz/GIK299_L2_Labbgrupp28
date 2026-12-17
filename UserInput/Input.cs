@@ -10,4 +10,4 @@ public static class Input
         chosenEnumValue -= 1; // for some reason +1 made it work in reverse??
         return chosenEnumValue;
     }
-}
+} // this function exists to avoid adding more stuff to Program.cs that isn't necessary.
