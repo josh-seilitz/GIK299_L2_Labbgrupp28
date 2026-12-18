@@ -4,7 +4,7 @@ namespace GIK299_L2_Labbgrupp28;
 
 public class Temperature
 {
-    private int[] MayTemperature { get; set; }
+    private int[] MayTemperature { get; }
     private const int Days = 31; // För att dynamiskt kunna ändra hur mycket data man tittar på
     private const int MinValue = 10; // Minimum temperatur
     private const int MaxValue = 26; // max temperatur -1 (eftersom Random kr en under max värde)
@@ -113,7 +113,7 @@ public class Temperature
         
         foreach (int temp in mayTemp)
         {
-            Console.WriteLine(temp);
+            Console.WriteLine(temp + "°C");
         }
     }
     
@@ -127,7 +127,7 @@ public class Temperature
         // Skriver ut varje värde i mayTemp i konsolen i ordningen som bestämdes ovan
         foreach (int temp in mayTemp)
         {
-            Console.WriteLine(temp);
+            Console.WriteLine(temp + "°C");
         }
     }
     
@@ -162,7 +162,7 @@ public class Temperature
 
     public void FindNearestTemperature()
     {
-        string message = ""; // initsialiserar message eftersom den är olik p.g.a. scenario
+        string message = ""; // Initsialiserar message eftersom den är olik p.g.a. scenario
         bool beActive = true;
         while (beActive)
         {
@@ -226,8 +226,13 @@ public class Temperature
                 mostCommon = MayTemperature[i];
             }
         }
+
+        string times; // detta gör så att times alltid är gramatiskt rätt.
+        if (mostAnt == 1) times = " gång";
+        else times = " gånger";
+        
         Console.WriteLine("Detta är den vanligaste tempraturen: " + mostCommon + "°C");
-        Console.WriteLine("Den framkommer " + mostAnt + " gång(er)");
+        Console.WriteLine("Den framkommer " + mostAnt + times);
     }
 
     private int[] CreateArrayCopy() // Creats an array copy for methods who need to directily manipulate the main array.

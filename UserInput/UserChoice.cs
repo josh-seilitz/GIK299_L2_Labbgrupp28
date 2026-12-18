@@ -15,3 +15,5 @@ public enum UserChoice
     ViewListAgain,
     ExitProgram
 }
+
+// detta skapar enun objektet som används i Program.cs.

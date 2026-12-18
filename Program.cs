@@ -34,6 +34,13 @@ class Program
             
             switch (userOption)
             {
+                /*
+                 * Vi använder en enkel switch() meny här för att låta användaren välja mellan flera val medans man
+                 * också kan hantera ogiltiga inputs enkelt (genom default). Alla vall använder en enum för att enklare
+                 * kunna programmera och se vad man berör vid varje val. Det skulle bli väldigt rörigt om man fick lov
+                 * att hålla reda på vad int 3 är och kunna updatera listan ovan från det. Mycket enklare att använda en
+                 * enum för detta jobb.
+                 */
                 case UserChoice.PrintTemperature: // 1
                     Console.WriteLine(tempObj); // En override på ToString() gör utskrivelsen enkel.
                     break;
