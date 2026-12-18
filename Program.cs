@@ -68,7 +68,7 @@ class Program
                     Console.WriteLine(guideList); // använder den tidigare guideList :)
                     break;
                 case UserChoice.ExitProgram: // 12
-                    beActive = false;
+                    beActive = false; // detta bryter while()-loopen vilken stänger ner programmet nedan
                     break;
                 default:
                     Console.WriteLine("Nummer inte tillåtet!");

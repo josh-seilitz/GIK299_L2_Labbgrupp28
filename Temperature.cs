@@ -5,25 +5,25 @@ namespace GIK299_L2_Labbgrupp28;
 public class Temperature
 {
     private int[] MayTemperature { get; set; }
-    private const int Days = 31;
-    private const int MinValue = 10;
-    private const int MaxValue = 25;
+    private const int Days = 31; // För att dynamiskt kunna ändra hur mycket data man tittar på
+    private const int MinValue = 10; // Minimum temperatur
+    private const int MaxValue = 26; // max temperatur -1 (eftersom Random kr en under max värde)
 
     public Temperature()
-    {
+    { // initisaliserar klassen genom att ge MayTemperature massa värden
         MayTemperature = GenerateTemperatureData();
-    }
+    } 
     
     private int[] GenerateTemperatureData()
     {
         List<int> temporaryTemperature = [];
-        Random rnd = new Random();
+        Random rnd = new Random(); // initisaliserar ett Random() object
         for (int i = 0; i < Days; i++)
         {
             temporaryTemperature.Add(rnd.Next(MinValue, MaxValue));
-        }
+        } // använder Random objectet för att lägga till temperatur värden för varje dag i Days (vilket är satt ovan)
 
-        int[] temp = temporaryTemperature.ToArray();
+        int[] temp = temporaryTemperature.ToArray(); // förvandlar listan till en Array
         
         return temp;
     }
@@ -35,7 +35,7 @@ public class Temperature
 
         for (int i = 0; i < Days ; i++)
         {
-            if (MayTemperature[i] > highTemp)
+            if (MayTemperature[i] > highTemp) // går bara vidare om man hittar en högre temperatur
             {
                 highTemp = MayTemperature[i];
             }
@@ -43,8 +43,8 @@ public class Temperature
         
         Console.WriteLine($"Högsta temperuren funnen är {highTemp}°C. Detta förekommer på följande dagar:");
 
-        for (int i = 0; i < Days ; i++)
-        {
+        for (int i = 0; i < Days ; i++) // skriver ut alla dagar då temperaturen är lika som det högsta
+        {                               // vi vet att detta kommer stämma p.g.a. highTemp for()-loopen sedan innan
             if (MayTemperature[i] == highTemp)
             {
                 Console.WriteLine($"Dag {i+1}");
@@ -82,12 +82,12 @@ public class Temperature
     public void GetAverageTemperature()
     {
         double allDays = 0; 
-        foreach (int day in MayTemperature)
+        foreach (int day in MayTemperature) // lägger till alla temperaturer med varandra till allDays
         {
             allDays += day;
         }
 
-        double averageTemperature = allDays / Days;
+        double averageTemperature = allDays / Days; // vilket delas med antal dagar för att få medel.
         Console.WriteLine($"Medeltempraturen för maj månad är {averageTemperature.ToString("F2")}°C");
     }
 
@@ -162,7 +162,7 @@ public class Temperature
 
     public void FindNearestTemperature()
     {
-        string message = "";
+        string message = ""; // initsialiserar message eftersom den är olik p.g.a. scenario
         bool beActive = true;
         while (beActive)
         {
@@ -170,29 +170,29 @@ public class Temperature
             int day = HandleUserInput();
             try
             {
-                if (day == 1)
+                if (day == 1) // första dagen i månaden har ej en dag innan
                 {
                     message += $"Dag {day}: {MayTemperature[day - 1]}°C\n" +
                                $"Dag {day + 1}: {MayTemperature[day]}°C";
                 }
-                else if (day == MayTemperature.Length)
+                else if (day == MayTemperature.Length) // sista dagen i månaden har ej en dag efter
                 {
                     message += $"Dag {day - 1}: {MayTemperature[day - 2]}°C\n" +
                                $"Dag {day}: {MayTemperature[day - 1]}°C";
                 }
-                else
+                else // men annars finns det data före och efter en vald dag.
                 {
                     message += $"Dag {day - 1}: {MayTemperature[day - 2]}°C\n" +
                                $"Dag {day}: {MayTemperature[day - 1]}°C\n" +
                                $"Dag {day + 1}: {MayTemperature[day]}°C";
                 }
-                Console.WriteLine(message);
-                beActive = false;
+                Console.WriteLine(message); // skriver ut medelandet vi byggt.
+                beActive = false; // stänger ner while()-loopen
             }
-            catch (IndexOutOfRangeException)
+            catch (IndexOutOfRangeException) // om man skriver in en dag som ej finns med i MayTemperature[]
             {
                 Console.WriteLine($"Dag {day} finns tyvärr ej i listan. Försök igen.");
-            }
+            } 
         }
     }
 
@@ -237,8 +237,8 @@ public class Temperature
         return mayTemp;
     }
 
-    private int HandleUserInput()
-    {
+    private int HandleUserInput() // hanterar input värden från användaren och tittar om det är riktigt eller inte
+    {                             // är till skillnad från en normal TryParse eftersom detta låter oss fråga en ny input
         int value = 0;
         bool run = true;
         while (run)
@@ -254,7 +254,7 @@ public class Temperature
         return value;
     }
 
-    public override string ToString()
+    public override string ToString() // gör så om man skriver ut objektet får man alla dagar med sin egen temperatur.
     {
         string message = "";
         int i = 1;
